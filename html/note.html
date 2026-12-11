@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTE | Language Study</title>
+
+    <link rel="stylesheet" href="../css/note.css">
+    <script src="../js/note.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">Language Study</div>
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="note.html">NOTE</a>
+            <a href="term.html">TERM</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <section class="welcome">
+            <h1>NOTE</h1>
+            <p>知らない単語を復習しよう</p>
+        </section>
+
+        <section class="learning">
+            <h2>単語習得状況</h2>
+
+            <div class="note-summary">
+                <div>
+                    <h3>知っている</h3>
+                    <p id="known-count">0語</p>
+                </div>
+
+                <div>
+                    <h3>知らない</h3>
+                    <p id="unknown-count">0語</p>
+                </div>
+            </div>
+            <!-- 単語習得状況 -->
+                <section class="progress-section">
+                    <h2>単語習得状況</h2>
+
+                    <div class="progress-item">
+                        <p>全体：<span id="total-progress-text">0%</span></p>
+                        <div class="progress-bar">
+                            <div id="total-progress" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <p>TOEIC500：<span id="progress-500-text">0%</span></p>
+                        <div class="progress-bar">
+                            <div id="progress-500" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <p>TOEIC650：<span id="progress-650-text">0%</span></p>
+                        <div class="progress-bar">
+                            <div id="progress-650" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </section>
+
+            <h2>知らない単語一覧</h2>
+
+            <div id="unknown-list">
+                <p>読み込み中...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Language App</p>
+    </footer>
+
+</body>
+</html>

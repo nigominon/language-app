@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language App</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/progress.css">
+    <script src="js/script.js" defer></script>
+    <script src="../js/progress.js" defer></script>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="logo">Language Study</div>
+
+        <nav>
+        <a href="index.html">HOME</a>
+        <a href="note.html">NOTE</a>
+        <a href="term.html">TERM</a>
+    </nav>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+
+        <section class="welcome">
+            <h1>英語学習Webソフト(単語メイン)</h1>
+            <p>頻出単語や練習問題に挑戦できます</p>
+        </section>
+
+        <!-- 学習メニュー -->
+        <section class="learning">
+            <h2>MENU</h2>
+
+            <div class="menu-container">
+
+                <div class="menu-card">
+                    <h3>英検</h3>
+                    <p>内容選択</p>
+                    
+                    <a href="ETanlevel.html" class="start-button">
+                        単語に出会う
+                    </a>
+
+                    <a href="ERenlevel.html" class="start-button">
+                        Part1練習問題
+                    </a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>TOEIC</h3>
+                    <p>内容選択</p>
+
+                    <a href="Tolevel.html" class="start-button">
+                        単語に出会う
+                    </a>
+
+                    <a href="Tokako.html" class="start-button">
+                        part5練習問題
+                    </a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>毎日の単語勉強</h3>
+                    <p>まだ覚えきれていない単語の勉強</p>
+                    <a href="test.html" class="start-button">
+                        Let's study
+                    </a>
+                </div>
+
+                <div class="menu-card">
+                    <h3>ノート</h3>
+                    <p>覚えていない単語一覧</p>
+                    <a href="note.html" class="start-button">
+                        一覧を見る
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    <section class="progress-section">
+        <h2>単語習得状況</h2>
+
+        <div class="progress-item">
+            <p>全体：<span id="total-progress-text">0%</span></p>
+            <div class="progress-bar">
+                <div id="total-progress" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <p>TOEIC500：<span id="progress-500-text">0%</span></p>
+            <div class="progress-bar">
+                <div id="progress-500" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <p>TOEIC650：<span id="progress-650-text">0%</span></p>
+            <div class="progress-bar">
+                <div id="progress-650" class="progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Language App</p>
+    </footer>
+
+</body>
+</html>

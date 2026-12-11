@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC650 Vocabulary</title>
+    <link rel="stylesheet" href="../css/deai.css">
+    <script src="../js/TO650.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Language Study</div>
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="note.html">NOTE</a>
+            <a href="term.html">TERM</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <section class="welcome">
+            <h1>TOEIC650 英単語</h1>
+        </section>
+
+        <section class="learning sorting-section">
+
+            <h2>意味がすぐにわかる？</h2>
+
+            <div class="progress-area">
+                <p id="progress">読み込み中...</p>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="vocab-container">
+                <div class="vocab-card sorting-card">
+                    <div>
+                        <h3 id="word">Loading...</h3>
+                        <p id="pronunciation"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meaning-area">
+                <button id="show-meaning">意味を見る</button>
+                <p id="meaning" hidden></p>
+            </div>
+
+            <div class="sorting-actions">
+                <button id="known-button" class="known-button" disabled>
+                    わかる
+                </button>
+
+                <button id="unknown-button" class="unknown-button" disabled>
+                    わからない
+                </button>
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Language App</p>
+    </footer>
+
+</body>
+</html>

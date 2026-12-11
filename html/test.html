@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>復習テスト</title>
+
+    <link rel="stylesheet" href="../css/deai.css">
+    <link rel="stylesheet" href="../css/test.css">
+
+    <script src="../js/test.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>復習テスト</h1>
+    </header>
+
+    <main class="test-container">
+
+        <div id="test-info">
+            <p id="question-count">準備中...</p>
+        </div>
+
+        <section id="quiz-area">
+            <h2 id="question">問題を読み込んでいます...</h2>
+
+            <div id="choices" class="choices"></div>
+
+            <p id="feedback"></p>
+
+            <button id="next-button" hidden>次の問題へ</button>
+        </section>
+
+        <section id="result-area" hidden>
+            <h2>テスト終了！</h2>
+            <p id="result-score"></p>
+            <p id="result-rate"></p>
+            <button onclick="location.reload()">もう一度挑戦する</button>
+        </section>
+
+        <a href="note.html">NOTEに戻る</a>
+
+    </main>
+
+</body>
+</html>
