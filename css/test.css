@@ -277,7 +277,7 @@ footer {
 }
 
 button:disabled {
-    opacity: 0.4;
+    opacity: 1;
     cursor: not-allowed;
 }
 
@@ -432,14 +432,18 @@ button:disabled {
     border-color: #6688cc;
 }
 
+/* 正解の選択肢 */
 .choice-button.correct {
-    background: #d9f5d9;
-    border-color: #55aa55;
+    background-color: #35a76b !important;
+    border-color: #258653;
+    color: white !important;
 }
 
+/* 不正解で選んだ選択肢 */
 .choice-button.incorrect {
-    background: #ffe0e0;
-    border-color: #dd6666;
+    background-color: #e36b6b !important;
+    border-color: #c94d4d;
+    color: white !important;
 }
 
 .choice-button:disabled {
