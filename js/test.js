@@ -2,9 +2,13 @@
 const REVIEW_COUNT_KEY = "toeic_review_count_v1";
 const CSV_PATH_500 = "../data/toeic500語彙.csv";
 const CSV_PATH_650 = "../data/toeic650語彙.csv";
+const CSV_PATH_800 = "../data/toeic800語彙.csv";
+const CSV_PATH_950 = "../data/toeic950語彙.csv";
 
 const STORAGE_KEY_500 = "toeic500_sorting_v1";
 const STORAGE_KEY_650 = "toeic650_sorting_v1";
+const STORAGE_KEY_800 = "toeic800_sorting_v1";
+const STORAGE_KEY_950 = "toeic950_sorting_v1";
 
 let questions = [];
 let currentIndex = 0;
@@ -249,9 +253,11 @@ function showResult() {
 // テスト開始
 async function startTest() {
     try {
-        const [vocabulary500, vocabulary650] = await Promise.all([
+        const [vocabulary500, vocabulary650, vocabulary800, vocabulary950] = await Promise.all([
             loadCSV(CSV_PATH_500),
-            loadCSV(CSV_PATH_650)
+            loadCSV(CSV_PATH_650),
+            loadCSV(CSV_PATH_800),
+            loadCSV(CSV_PATH_950)
         ]);
         console.log(
             "単語と意味：",
@@ -270,9 +276,21 @@ async function startTest() {
             STORAGE_KEY_650
         );
 
+        const unknown800 = getUnknownWords(
+            vocabulary800,
+            STORAGE_KEY_800
+        );
+
+        const unknown950 = getUnknownWords(
+            vocabulary950,
+            STORAGE_KEY_950
+        );
+
         const unknownWords = [
             ...unknown500,
-            ...unknown650
+            ...unknown650,
+            ...unknown800,
+            ...unknown950
         ];
 
         // 復習回数を取得

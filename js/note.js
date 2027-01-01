@@ -1,33 +1,47 @@
-
 const CSV_PATH_500 = "../data/toeic500語彙.csv";
 const CSV_PATH_650 = "../data/toeic650語彙.csv";
+const CSV_PATH_800 = "../data/toeic800語彙.csv";
+const CSV_PATH_950 = "../data/toeic950語彙.csv";
 
 const STORAGE_KEY_500 = "toeic500_sorting_v1";
 const STORAGE_KEY_650 = "toeic650_sorting_v1";
+const STORAGE_KEY_800 = "toeic800_sorting_v1";
+const STORAGE_KEY_950 = "toeic950_sorting_v1";
 
 let vocabulary = [];
 
 // CSVを読み込む
 async function loadVocabulary() {
     try {
-        const [response500, response650] = await Promise.all([
+        const [response500, response650, response800, response950] = await Promise.all([
             fetch(CSV_PATH_500),
-            fetch(CSV_PATH_650)
+            fetch(CSV_PATH_650),
+            fetch(CSV_PATH_800),
+            fetch(CSV_PATH_950),
         ]);
 
-        if (!response500.ok || !response650.ok) {
+        if (
+            !response500.ok ||
+            !response650.ok ||
+            !response800.ok ||
+            !response950.ok
+        ) {
             throw new Error("CSVを読み込めませんでした");
         }
 
-        const [csv500, csv650] = await Promise.all([
+        const [csv500, csv650, csv800, csv950] = await Promise.all([
             response500.text(),
-            response650.text()
+            response650.text(),
+            response800.text(),
+            response950.text(),
         ]);
 
         const vocabulary500 = parseCSV(csv500);
         const vocabulary650 = parseCSV(csv650);
+        const vocabulary800 = parseCSV(csv800);
+        const vocabulary950 = parseCSV(csv950);
 
-        showNote(vocabulary500, vocabulary650);
+        showNote(vocabulary500, vocabulary650, vocabulary800, vocabulary950);
 
     } catch (error) {
         document.getElementById("unknown-list").textContent =
@@ -108,13 +122,21 @@ function updateProgress(known, total, barId, textId) {
 }
 
 // NOTEを表示
-function showNote(vocabulary500, vocabulary650) {
+function showNote(vocabulary500, vocabulary650, vocabulary800, vocabulary950) {
     const results500 = JSON.parse(
         localStorage.getItem(STORAGE_KEY_500) || "{}"
     ).results || {};
 
     const results650 = JSON.parse(
         localStorage.getItem(STORAGE_KEY_650) || "{}"
+    ).results || {};
+
+    const results800 = JSON.parse(
+        localStorage.getItem(STORAGE_KEY_800) || "{}"
+    ).results || {};
+
+    const results950 = JSON.parse(
+        localStorage.getItem(STORAGE_KEY_950) || "{}"
     ).results || {};
 
     const REVIEW_COUNT_KEY = "toeic_review_count_v1";
@@ -129,12 +151,20 @@ function showNote(vocabulary500, vocabulary650) {
     const known650 = Object.values(results650).filter(v => v === true).length;
     const unknown650 = Object.values(results650).filter(v => v === false).length;
 
+    const known800 = Object.values(results800).filter(v => v === true).length;
+    const unknown800 = Object.values(results800).filter(v => v === false).length;
+
+    const known950 = Object.values(results950).filter(v => v === true).length;
+    const unknown950 = Object.values(results950).filter(v => v === false).length;
+
     // 習得状況を更新
 const total500 = vocabulary500.length;
 const total650 = vocabulary650.length;
+const total800 = vocabulary800.length;
+const total950 = vocabulary950.length;
 
-const totalKnown = known500 + known650;
-const totalWords = total500 + total650;
+const totalKnown = known500 + known650 + known800 + known950;
+const totalWords = total500 + total650 + total800 + total950;
 
 updateProgress(
     totalKnown,
@@ -157,14 +187,21 @@ updateProgress(
     "progress-650-text"
 );
 
-    document.getElementById("known-count").textContent =
-        `500点：${known500}語 / 650点：${known650}語`;
+updateProgress(
+    known800,
+    total800,
+    "progress-800",
+    "progress-800-text"
+);
 
-    document.getElementById("unknown-count").textContent =
-        `500点：${unknown500}語 / 650点：${unknown650}語`;
+updateProgress(
+    known950,
+    total950,
+    "progress-950",
+    "progress-950-text"
+);
 
-    const list = document.getElementById("unknown-list");
-    list.innerHTML = "";
+
 
 
     // 知らない単語を500点・650点から集める
@@ -175,7 +212,15 @@ updateProgress(
 
         ...vocabulary650
             .filter(item => results650[item.word] === false)
-            .map(item => ({ ...item, level: "650" }))
+            .map(item => ({ ...item, level: "650" })),
+        
+        ...vocabulary800
+            .filter(item => results800[item.word] === false)
+            .map(item => ({ ...item, level: "800" })),
+        
+        ...vocabulary950
+            .filter(item => results950[item.word] === false)
+            .map(item => ({ ...item, level: "950" }))
     ];
 
     // 知らない単語がない場合
@@ -183,6 +228,12 @@ updateProgress(
         list.textContent = "知らない単語はありません。";
         return;
     }
+
+    document.getElementById("unknown-count").textContent =
+        `500点：${unknown500}語 / 650点：${unknown650}語 / 800点：${unknown800}語 / 950点：${unknown950}語`;
+
+    const list = document.getElementById("unknown-list");
+    list.innerHTML = "";
 
 
     
